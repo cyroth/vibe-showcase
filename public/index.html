@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A lightweight showcase of vibe-coded, single-file web projects.">
+  <title>Vibe Showcase</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='7' height='7' fill='%23ff6b4a'/><rect x='9' width='7' height='7' fill='%23d7f65c'/><rect y='9' width='7' height='7' fill='%2363d9e6'/><rect x='9' y='9' width='7' height='7' fill='%23f2eee3'/></svg>">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">Single-file web projects</p>
+      <h1>Vibe Showcase</h1>
+      <p class="lede">Small, self-contained HTML experiments &mdash; no build step, just open and run.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="filters-heading">
+      <h2 id="filters-heading" class="visually-hidden">Filter projects by tag</h2>
+      <div id="filters" class="filters" role="group" aria-label="Filter by tag">
+        <p class="status-text" id="loading">Loading projects&hellip;</p>
+      </div>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+    <p id="empty" class="status-text" hidden>No projects match this filter.</p>
+
+    <section aria-label="Projects">
+      <div id="grid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>Zero-build static site &middot; HTML &middot; CSS &middot; vanilla JS</p></div>
+  </footer>
+</body>
+</html>

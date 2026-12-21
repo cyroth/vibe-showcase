@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "breakout",
+    "title": "Brickwave — Breakout",
+    "description": "Neon arcade Breakout. Drag or use the arrow keys to move the paddle, launch the ball, clear every brick, and catch power drops across endless stages.",
+    "tags": ["game", "arcade", "canvas", "keyboard", "touch"],
+    "date": "2026-12-11",
+    "harness": "Claude Code",
+    "model": "Deepseek 4.1 Flash",
+    "entry": "/projects/breakout/index.html"
+  },
+  {
+    "slug": "tetris",
+    "title": "vibe tetris",
+    "description": "Classic Tetris game. Use the arrow keys or swipe to control the pieces, stack them up, clear lines, and avoid filling the screen.",
+    "tags": ["game", "puzzle", "keyboard"],
+    "date": "2026-12-13",
+    "harness": "OpenCode",
+    "model": "Gemini 3.5 Flash Lite",
+    "entry": "/projects/vibe-tetris/index.html"
+  },
+  {
+    "slug": "snowboard-tricky",
+    "title": "Snowboard Tricky",
+    "description": "SSX-inspired arcade snowboarding: carve, jump, spin and grab to fill your Tricky meter and bank huge boosts. Two tracks — sunny Alpine Peak and the steep, neon Neon Glacier — with rival riders, ramps, boost pads and procedural audio.",
+    "tags": ["game", "arcade", "canvas", "keyboard", "touch", "typescript"],
+    "date": "2026-12-18",
+    "harness": "OpenCode",
+    "model": "Muse Ember 1.1 Free",
+    "entry": "/projects/snowboard-tricky/index.html"
+  }
+]

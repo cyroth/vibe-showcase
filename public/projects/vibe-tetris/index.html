@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Tetris</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>T E T R I S</h1>
+            <div class="subtitle">Vibe Edition</div>
+        </header>
+
+        <main class="game-layout">
+            <!-- Left Sidebar: Hold & Stats -->
+            <aside class="sidebar left-sidebar">
+                <div class="panel hold-panel">
+                    <h2>HOLD</h2>
+                    <div class="canvas-container small-container">
+                        <canvas id="hold-canvas" width="120" height="120"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel stats-panel">
+                    <div class="stat-item">
+                        <span class="stat-label">SCORE</span>
+                        <span id="score-val" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">LINES</span>
+                        <span id="lines-val" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">LEVEL</span>
+                        <span id="level-val" class="stat-value">1</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Playfield -->
+            <section class="playfield-section">
+                <div class="canvas-container board-container">
+                    <canvas id="board-canvas" width="300" height="600"></canvas>
+                    <div id="game-overlay" class="overlay hidden">
+                        <h2 id="overlay-title">PAUSED</h2>
+                        <p id="overlay-subtitle">Press P to Resume</p>
+                        <button id="overlay-btn" class="btn">RESUME</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Sidebar: Next Queue -->
+            <aside class="sidebar right-sidebar">
+                <div class="panel next-panel">
+                    <h2>NEXT</h2>
+                    <div class="canvas-container next-container">
+                        <canvas id="next-canvas" width="120" height="360"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel controls-panel">
+                    <h2>CONTROLS</h2>
+                    <ul class="controls-list">
+                        <li><span>← / →</span> Move</li>
+                        <li><span>↑ / X</span> Rotate CW</li>
+                        <li><span>Z</span> Rotate CCW</li>
+                        <li><span>↓</span> Soft Drop</li>
+                        <li><span>Space</span> Hard Drop</li>
+                        <li><span>C / Shift</span> Hold</li>
+                        <li><span>P / Esc</span> Pause</li>
+                    </ul>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

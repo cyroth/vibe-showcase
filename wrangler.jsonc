@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "vibe-showcase",
+  "compatibility_date": "2026-12-11",
+  // Assets-only Worker: no `main` script and no assets binding (Wrangler rejects
+  // a binding here — "Cannot use assets with a binding in an assets-only Worker").
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

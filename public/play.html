@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run — Vibe Showcase</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='7' height='7' fill='%23ff6b4a'/><rect x='9' width='7' height='7' fill='%23d7f65c'/><rect y='9' width='7' height='7' fill='%2363d9e6'/><rect x='9' y='9' width='7' height='7' fill='%23f2eee3'/></svg>">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./play.js"></script>
+</head>
+<body class="player">
+  <header class="player-bar">
+    <a class="btn btn-ghost" href="./index.html">&larr; Gallery</a>
+    <h1 id="title">Loading&hellip;<span class="player-meta" id="provenance" hidden></span></h1>
+    <span class="spacer"></span>
+    <button class="btn btn-ghost" id="reload" type="button" hidden>Reload</button>
+    <a class="btn btn-primary" id="open-raw" href="#" hidden>Open raw file &#8599;</a>
+  </header>
+
+  <p id="message" class="player-message status-text" role="alert">Loading project&hellip;</p>
+
+  <iframe
+    id="frame"
+    class="player-frame"
+    title="Project player"
+    hidden
+    sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-modals"
+    referrerpolicy="no-referrer"></iframe>
+</body>
+</html>

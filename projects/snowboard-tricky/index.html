@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Snowboard Tricky — Alpine Peak &amp; Neon Glacier</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏂</text></svg>" />
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-box"><span class="hud-label">Time</span><span id="hud-time">0:00.0</span></div>
+      <div class="hud-box progress-box">
+        <span class="hud-label">Progress <span id="hud-pos">3rd</span></span>
+        <div class="progress-track"><div id="progress-fill"></div><span id="marker-you" class="marker you"></span><span id="marker-r1" class="marker r1"></span><span id="marker-r2" class="marker r2"></span></div>
+      </div>
+      <div class="hud-box right"><span class="hud-label">Score</span><span id="hud-score">0</span></div>
+    </div>
+    <div id="combo-popup" class="hidden"></div>
+    <div id="center-msg"></div>
+    <div class="hud-bottom">
+      <div class="meter-wrap">
+        <div class="hud-label">TRICKY <span id="tricky-label">0%</span></div>
+        <div class="meter"><div id="tricky-fill"></div><div id="boost-fill"></div></div>
+        <div class="meter-caption">tricks fill Tricky · clean landing banks it &amp; boosts</div>
+      </div>
+      <div class="hud-box speed-box"><span id="hud-speed">0</span><small> km/h</small></div>
+    </div>
+    <button id="mute-btn" class="icon-btn" title="Mute (M)">🔊</button>
+    <button id="pause-btn" class="icon-btn" title="Pause (P)">⏸</button>
+  </div>
+
+  <!-- Touch controls -->
+  <div id="touch" class="hidden">
+    <div class="touch-left"><button data-k="left">◀</button><button data-k="right">▶</button></div>
+    <div class="touch-right">
+      <button data-k="grab">✋ Grab</button><button data-k="spin">↻ Spin</button>
+      <button data-k="jump" class="big">⤒ Jump</button><button data-k="tuck">▼ Tuck</button>
+    </div>
+  </div>
+
+  <!-- Start / track select -->
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <div class="logo">❄ SNOWBOARD <span>TRICKY</span></div>
+      <p class="tag">Carve hard. Send it. Land it clean — or eat snow.</p>
+      <div id="track-cards"></div>
+      <button id="start-btn" class="primary">Drop In ▸</button>
+      <div class="controls-grid">
+        <span><b>A/D</b> or <b>←/→</b> carve</span><span><b>Space</b> jump / ollie</span>
+        <span><b>W / ↑ / Shift</b> tuck + boost</span><span><b>J/K/L</b> spin · grab · flip (in air)</span>
+        <span><b>←/→</b> air-spin · <b>↓</b> grab · <b>↑</b> flip (air)</span><span><b>P</b> pause · <b>M</b> mute · <b>R</b> restart</span>
+      </div>
+      <p class="tip">💡 Hit ramps, spin with J/L, grab with K, flip with ↑. Land board-first &amp; upright to bank the combo — landing twisted = wipeout.</p>
+    </div>
+  </div>
+
+  <!-- Finish -->
+  <div id="finish" class="overlay hidden">
+    <div class="panel small">
+      <div class="logo small-logo">🏁 FINISH</div>
+      <div id="finish-stats"></div>
+      <button id="again-btn" class="primary">Ride Again (R)</button>
+      <button id="menu-btn" class="ghost">Change Track</button>
+    </div>
+  </div>
+
+  <div id="paused" class="overlay hidden"><div class="panel small"><div class="logo small-logo">⏸ PAUSED</div><p>Press P to resume</p><button id="resume-btn" class="primary">Resume</button><button id="quit-btn" class="ghost">Quit to Menu</button></div></div>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

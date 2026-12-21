@@ -48,6 +48,28 @@ async function load() {
     return;
   }
 
+  // External projects are hosted elsewhere: don't iframe them, link out instead.
+  let extUrl = null;
+  try {
+    const u = new URL(project.url);
+    if (u.protocol === "https:" || u.protocol === "http:") extUrl = u.href;
+  } catch { /* not an external project */ }
+  if (extUrl) {
+    titleEl.childNodes[0].textContent = project.title ?? project.slug;
+    document.title = `${project.title ?? project.slug} — Vibe Showcase`;
+    provenanceEl.textContent = `Harness: ${project.harness ?? "Unknown"} · Model: ${project.model ?? "Unknown"}`;
+    provenanceEl.hidden = false;
+    messageEl.textContent = "This project is hosted externally — visit it at the link above.";
+    messageEl.hidden = false;
+    frame.hidden = true;
+    openRaw.textContent = "Visit site ↗";
+    openRaw.href = extUrl;
+    openRaw.target = "_blank";
+    openRaw.rel = "noopener noreferrer";
+    openRaw.hidden = false;
+    return;
+  }
+
   const entry = safeEntry(project);
   if (!entry) {
     fail("This project's entry path is not a valid same-origin URL.");

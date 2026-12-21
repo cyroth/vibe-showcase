@@ -13,6 +13,17 @@ function el(tag, className, text) {
   return node;
 }
 
+// External sites (hosted outside this repo) use `url` instead of `entry`.
+// Only http(s) URLs are linked; anything else falls back to internal behaviour.
+function externalUrl(project) {
+  try {
+    const url = new URL(project.url);
+    return (url.protocol === "https:" || url.protocol === "http:") ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
 function renderFilters() {
   const tags = [...new Set(projects.flatMap((p) => p.tags ?? []))];
   filtersEl.replaceChildren();
@@ -44,6 +55,9 @@ function renderGrid() {
     const heading = el("h2", null, project.title ?? project.slug);
     card.appendChild(heading);
 
+    const extUrl = externalUrl(project);
+    if (extUrl) card.appendChild(el("p", "badge", "External site ↗"));
+
     if (project.description) card.appendChild(el("p", null, project.description));
 
     const provenance = el("p", "provenance");
@@ -70,11 +84,19 @@ function renderGrid() {
 
     const actions = el("div", "card-actions");
 
-    const run = el("a", "btn btn-primary", "Run");
-    run.href = `./play.html?project=${encodeURIComponent(project.slug)}`;
-    actions.appendChild(run);
+    if (extUrl) {
+      const visit = el("a", "btn btn-primary", "Visit site ↗");
+      visit.href = extUrl;
+      visit.target = "_blank";
+      visit.rel = "noopener noreferrer";
+      actions.appendChild(visit);
+    } else {
+      const run = el("a", "btn btn-primary", "Run");
+      run.href = `./play.html?project=${encodeURIComponent(project.slug)}`;
+      actions.appendChild(run);
+    }
 
-    if (project.entry) {
+    if (!extUrl && project.entry) {
       const raw = el("a", "btn btn-ghost", "Open file directly");
       raw.href = project.entry;
       actions.appendChild(raw);

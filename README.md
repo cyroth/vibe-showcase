@@ -60,6 +60,30 @@ npm run dev     # wrangler dev → http://localhost:8787/
 3. That's it. No build step: the gallery fetches `projects.json` at runtime and
    renders cards automatically; tag filter chips are derived from the tags.
 
+### Linking a site hosted outside this repo
+
+If the app already has its own hosting, skip the folder and register it with
+`url` instead of `entry` (e.g. Vibesidian, hosted at
+<https://vibesidian.cyroth.dev/>):
+
+```json
+{
+  "slug": "vibesidian",
+  "title": "Vibesidian",
+  "description": "…",
+  "tags": ["app", "notes"],
+  "date": "2026-12-22",
+  "harness": "Cline",
+  "model": "Unknown",
+  "url": "https://vibesidian.cyroth.dev/",
+  "repo": "https://github.com/cyroth/vibesidian"
+}
+```
+
+External cards show an “External site” badge and a **Visit site ↗** button
+(new tab) instead of Run/Open-file. Only `http(s)` URLs are linked, and
+`url` takes precedence over `entry` if both are present.
+
 ## Deploy to Cloudflare Workers
 
 ```bash

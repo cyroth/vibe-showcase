@@ -51,6 +51,32 @@ don't add one.
    new projects appear automatically — no edits to the gallery/player code,
    no build step.
 
+### Linking a site hosted outside this repo
+
+If the app already lives elsewhere (its own repo/hosting) and should not be
+copied into `public/`, register it with `url` instead of `entry` — no folder
+under `public/projects/` needed:
+
+```json
+{
+  "slug": "vibesidian",
+  "title": "Vibesidian",
+  "description": "…",
+  "tags": ["app", "notes"],
+  "date": "2026-12-22",
+  "harness": "Cline",
+  "model": "Unknown",
+  "url": "https://vibesidian.cyroth.dev/",
+  "repo": "https://github.com/cyroth/vibesidian"
+}
+```
+
+External cards get an “External site” badge and a **Visit site ↗** button
+(opened in a new tab) instead of Run/Open-file; if `url` is set it wins over
+`entry`. Only `http://`/`https://` URLs are linked. Opening
+`play.html?project=<slug>` for an external project shows a “hosted
+externally” message with a visit link rather than iframing it.
+
 ## Verify before finishing
 
 ```bash
@@ -60,7 +86,9 @@ npx wrangler deploy --dry-run      # asset bundling must succeed
 
 Check the gallery shows the new card (harness/model, tags), clicking **Run**
 opens the playable demo in the player, and the demo also works directly at
-its `entry` path — with no console or network errors.
+its `entry` path — with no console or network errors. For external (`url`)
+projects, check the card shows the “External site” badge and its **Visit
+site** button points at the right absolute URL.
 
 ## Notes
 

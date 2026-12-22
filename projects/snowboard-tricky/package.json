@@ -1,1 +1,1 @@
-{"name":"snowboard-tricky","private":true,"version":"1.0.0","type":"module","scripts":{"dev":"vite","build":"tsc --noEmit && vite build","preview":"vite preview"},"devDependencies":{"typescript":"^5.5.0","vite":"^5.4.0"}}
+{"name":"snowboard-tricky","private":true,"version":"1.0.0","type":"module","scripts":{"dev":"vite","build":"tsc --noEmit && vite build","preview":"vite preview"},"devDependencies":{"typescript":"^5.5.0","vite":"^8.4.5"}}

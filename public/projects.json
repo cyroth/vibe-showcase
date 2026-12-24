@@ -39,5 +39,15 @@
     "model": "Deepseek 4.1 Flash",
     "url": "https://vibesidian.cyroth.dev/",
     "repo": "https://github.com/cyroth/vibesidian"
+  },
+  {
+    "slug": "mistral-breakout",
+    "title": "Mistral Breakout",
+    "description": "Classic Breakout with mouse and keyboard controls, scoring, lives, pausing, and endless levels.",
+    "tags": ["game", "arcade", "canvas", "keyboard"],
+    "date": "2026-12-24",
+    "harness": "Mistral Vibe",
+    "model": "Mistral 5.0 Nano",
+    "entry": "/projects/mistral-breakout/index.html"
   }
 ]
